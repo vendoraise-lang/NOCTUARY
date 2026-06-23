@@ -388,7 +388,7 @@
         <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.42em;color:rgba(216,210,196,0.42);margin-bottom:40px;">EST · NOCTURNAL ARCHIVE · MMXXVI</div>
         <h1 style="font-family:'Cinzel',serif;font-weight:500;font-size:clamp(46px,10.2vw,128px);line-height:1.0;letter-spacing:clamp(0.06em,1vw,0.18em);margin:0 0 0 0;color:#e6e0d2;padding-left:0.12em;">NOCTUARY</h1>
         <div style="font-family:'Space Mono',monospace;font-size:clamp(11px,1.4vw,13px);letter-spacing:0.46em;color:rgba(216,210,196,0.55);margin-top:30px;">A RECORD OF THE NIGHT</div>
-        <p style="font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:2;color:rgba(216,210,196,0.55);max-width:430px;margin:42px 0 0;text-wrap:pretty;">Three collectible artifacts exploring what exists beyond sight.</p>
+        <p style="font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:2;color:rgba(216,210,196,0.55);max-width:430px;margin:42px 0 0;text-wrap:pretty;">Four collectible artifacts exploring what exists beyond sight.</p>
         <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:50px;">
           <div data-btn="" onclick="{{ goArchive }}" style="display:inline-flex;align-items:center;gap:12px;padding:18px 40px;border:1px solid rgba(216,210,196,0.17);color:#d8d2c4;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.26em;cursor:pointer;white-space:nowrap;">ENTER THE ARCHIVE</div>
           <div data-btn="" onclick="{{ goCollection }}" style="display:inline-flex;align-items:center;gap:12px;padding:18px 40px;border:1px solid rgba(216,210,196,0.07);color:rgba(216,210,196,0.7);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.26em;cursor:pointer;white-space:nowrap;">VIEW COLLECTION</div>
@@ -441,7 +441,7 @@
     <section style="max-width:1100px;margin:0 auto;padding:0 clamp(24px,6vw,72px) clamp(60px,9vh,100px);text-align:center;">
       <div data-reveal="" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.4em;color:rgba(216,210,196,0.4);margin-bottom:34px;">003 ARTIFACTS · ONE RECORD</div>
       <h1 data-reveal="" style="font-family:'Cinzel',serif;font-weight:500;font-size:clamp(40px,7vw,92px);letter-spacing:0.08em;margin:0 0 30px;color:#e6e0d2;">THE COLLECTION</h1>
-      <p data-reveal="" style="font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:2;color:rgba(216,210,196,0.5);max-width:480px;margin:0 auto;text-wrap:pretty;">Three garments, conceived as artifacts. Worn as records of what the night keeps hidden.</p>
+      <p data-reveal="" style="font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:2;color:rgba(216,210,196,0.5);max-width:480px;margin:0 auto;text-wrap:pretty;">Four garments, conceived as artifacts. Worn as records of what the night keeps hidden.</p>
     </section>
     <section style="max-width:1240px;margin:0 auto;padding:clamp(40px,8vh,90px) clamp(24px,6vw,72px) clamp(140px,20vh,228px);">
       <div class="plates" style="display:flex;flex-direction:column;gap:clamp(112px,18vh,232px);">
@@ -695,7 +695,15 @@ class Component extends DCLogic {
         info:[{label:'Designation',value:'III — The Oracle'},{label:'Function',value:'Understanding'},{label:'Origin',value:'Nocturnal Archive'},{label:'Edition',value:'Numbered / Limited'}],
         materials:'240 GSM heavyweight cotton, garment-dyed in deep black. Boxed oversized cut with dropped shoulders. Seams finished by hand.',
         details:[{n:1,t:'Embroidered armillary sigil'},{n:2,t:'Reverse celestial print'},{n:3,t:'Pigment-washed, pre-shrunk'},{n:4,t:'Numbered interior label'}],
-        front:'assets/oracle-front.png', back:'assets/oracle-back.png' }
+        front:'assets/oracle-front.png', back:'assets/oracle-back.png' },
+      cartographer:{ id:'cartographer', num:'#004', roman:'IV', archive:'ARCHIVE IV', name:'THE CARTOGRAPHER', verb:'DISCOVER',
+        tagline:'DRAW THE PATH BEFORE IT EXISTS',
+        lead:'This artifact represents the map drawn before the territory.',
+        story:'The Cartographer charts what has not yet been found. A planisphere of coordinate lines holds an ancient coastline and a sky of unfixed stars, while a lone figure below draws a route toward a light that does not yet exist. To wear it is to make the map first, and let the world arrive to meet it.',
+        info:[{label:'Designation',value:'IV — The Cartographer'},{label:'Function',value:'Discovery'},{label:'Origin',value:'Nocturnal Archive'},{label:'Edition',value:'Numbered / Limited'}],
+        materials:'240 GSM heavyweight cotton, garment-dyed in deep black. Boxed oversized cut with dropped shoulders. Seams finished by hand.',
+        details:[{n:1,t:'Embroidered compass-rose sigil'},{n:2,t:'Reverse cartographic print'},{n:3,t:'Pigment-washed, pre-shrunk'},{n:4,t:'Numbered interior label'}],
+        front:'assets/cartographer-front.png', back:'assets/cartographer-back.png' }
     };
   }
 
@@ -720,10 +728,18 @@ class Component extends DCLogic {
       { num:'03', title:'The Creation of The Oracle', kicker:'FIELD NOTE', meta:'ARCHIVE III · 07 MIN',
         excerpt:'On sight, and reading what the dark conceals.',
         body:[
-          {t:'The Oracle was the hardest of the three. How do you draw understanding? We kept returning to old instruments — armillary spheres, orbital charts, the patient machinery early astronomers used to model a sky they could not reach.'},
+          {t:'The Oracle was the hardest yet. How do you draw understanding? We kept returning to old instruments — armillary spheres, orbital charts, the patient machinery early astronomers used to model a sky they could not reach.'},
           {t:'The final image is a device for reading the invisible. Its orbits do not describe planets so much as the quiet forces beneath ordinary events — the things that move people without ever being seen.'},
           {t:'Understanding, in the end, is assembled rather than given. It is built slowly, from the fragments others overlook. The artifact honours that slow, unglamorous work.'},
-          {t:'The last of the three archives. Numbered, limited, and complete.'}
+          {t:'Numbered and limited — though the archive, it turned out, was not yet complete.'}
+        ] },
+      { num:'04', title:'The Creation of The Cartographer', kicker:'FIELD NOTE', meta:'ARCHIVE IV · 06 MIN',
+        excerpt:'On discovery, and the map drawn before the territory.',
+        body:[
+          {t:'The Cartographer began with a contradiction: how do you chart a place no one has reached? We stopped drawing maps of the world and started drawing maps of intention — the route imagined first, the ground summoned afterward.'},
+          {t:'We built a planisphere of coordinate lines and let an old coastline surface inside it, half-remembered. Above it, a sky of stars not yet named. Below, a single figure, drawing a line upward toward a light that is not there yet.'},
+          {t:'Discovery, we came to believe, is not stumbling onto something. It is deciding it exists and refusing to look away until it does. The path is drawn before it is walked.'},
+          {t:'The fourth archive. Numbered, finite, and pointed at a horizon that has not yet arrived.'}
         ] }
     ];
   }
@@ -881,7 +897,7 @@ class Component extends DCLogic {
 
   renderVals(){
     const P = this.PRODUCTS();
-    const order = ['guardian','wanderer','oracle'];
+    const order = ['guardian','wanderer','oracle','cartographer'];
     const productList = order.map(k => Object.assign({}, P[k], { open:()=>this.go('product',k) }));
     const current = Object.assign({}, P[this.state.product], { open:()=>this.go('product',this.state.product) });
     const journal = this.JOURNAL().map((a,i)=>Object.assign({}, a, { open:()=>this.go('article',i) }));

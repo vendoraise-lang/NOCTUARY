@@ -1,8 +1,8 @@
 # NOCTUARY — A Record of the Night
 
 A dark "nocturnal archive" streetwear site, designed in Claude Design and exported
-as a self-contained bundle. Three collectible artifacts: **THE GUARDIAN**,
-**THE WANDERER**, **THE ORACLE**.
+as a self-contained bundle. Four collectible artifacts: **THE GUARDIAN**,
+**THE WANDERER**, **THE ORACLE**, **THE CARTOGRAPHER**.
 
 ## Files
 
