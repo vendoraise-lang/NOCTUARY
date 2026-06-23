@@ -348,6 +348,11 @@
   }
   [data-menubtn]{display:none;}
   @media(max-width:880px){[data-menubtn]{display:block;}}
+  /* Refined artifact display frame — museum display case for product imagery */
+  .artifact-media{position:relative;background:#0d0d0d;border:1px solid rgba(232,226,216,0.08);box-shadow:inset 0 1px 0 rgba(232,226,216,0.03);}
+  .artifact-media::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 110% at 50% 40%,rgba(32,30,26,0.55) 0%,rgba(0,0,0,0) 48%),radial-gradient(140% 135% at 50% 52%,rgba(0,0,0,0) 50%,rgba(0,0,0,0.55) 100%);}
+  .artifact-media::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0.26;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='nm'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nm)'/%3E%3C/svg%3E");}
+  .artifact-media>img{position:relative;z-index:1;}
 </style>
 </helmet>
 
@@ -416,8 +421,8 @@
       <div class="plates" style="display:flex;flex-direction:column;gap:clamp(112px,18vh,232px);">
         <sc-for list="{{ productList }}" as="p" hint-placeholder-count="3">
           <div data-plate="" onclick="{{ p.open }}" data-reveal="" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,7vw,132px);align-items:center;cursor:pointer;">
-            <div data-media="" data-parallax="0.035" style="background:radial-gradient(130% 120% at 50% 42%,#131210 0%,#0d0d0d 78%);border:1px solid rgba(216,210,196,0.05);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(56px,8vw,120px);overflow:hidden;"><!-- EDITORIAL FRAME: real shirt shown now, sitting on a subtle vignette. Ready for editorial model photography later: set inner <img> to width:100%;height:100%;object-fit:cover and remove max-width/max-height + frame padding (card + vignette stay). -->
-              <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:72%;max-height:74%;object-fit:contain;">
+            <div data-media="" data-parallax="0.035" class="artifact-media" style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(62px,8.5vw,128px);overflow:hidden;"><!-- EDITORIAL FRAME: real shirt shown now, sitting on a subtle vignette. Ready for editorial model photography later: set inner <img> to width:100%;height:100%;object-fit:cover and remove max-width/max-height + frame padding (card + vignette stay). -->
+              <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:68%;max-height:70%;object-fit:contain;">
             </div>
             <div data-caption="" style="display:flex;flex-direction:column;">
               <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.3em;color:rgba(216,210,196,0.4);display:flex;gap:18px;margin-bottom:26px;">
@@ -447,8 +452,8 @@
       <div class="plates" style="display:flex;flex-direction:column;gap:clamp(112px,18vh,232px);">
         <sc-for list="{{ productList }}" as="p" hint-placeholder-count="3">
           <div data-plate="" onclick="{{ p.open }}" data-reveal="" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(56px,7vw,132px);align-items:center;cursor:pointer;">
-            <div data-media="" data-parallax="0.035" style="background:radial-gradient(130% 120% at 50% 42%,#131210 0%,#0d0d0d 78%);border:1px solid rgba(216,210,196,0.05);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(56px,8vw,120px);overflow:hidden;"><!-- EDITORIAL FRAME: real shirt shown now, sitting on a subtle vignette. Ready for editorial model photography later: set inner <img> to width:100%;height:100%;object-fit:cover and remove max-width/max-height + frame padding (card + vignette stay). -->
-              <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:72%;max-height:74%;object-fit:contain;">
+            <div data-media="" data-parallax="0.035" class="artifact-media" style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(62px,8.5vw,128px);overflow:hidden;"><!-- EDITORIAL FRAME: real shirt shown now, sitting on a subtle vignette. Ready for editorial model photography later: set inner <img> to width:100%;height:100%;object-fit:cover and remove max-width/max-height + frame padding (card + vignette stay). -->
+              <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:68%;max-height:70%;object-fit:contain;">
             </div>
             <div data-caption="" style="display:flex;flex-direction:column;">
               <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.3em;color:rgba(216,210,196,0.4);display:flex;gap:18px;margin-bottom:26px;"><span>{{ p.num }}</span><span style="color:rgba(216,210,196,0.25);">/</span><span>{{ p.archive }}</span></div>
@@ -474,8 +479,8 @@
     </section>
 
     <section style="max-width:760px;margin:0 auto;padding:0 clamp(24px,6vw,48px) clamp(80px,12vh,140px);">
-      <div data-reveal="" data-parallax="0.03" style="background:#100f0d;border:1px solid rgba(216,210,196,0.06);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(40px,7vw,96px);"><!-- MEDIA FRAME: hero artifact image. Portrait container ready for full-bleed editorial model photography (object-fit:cover, width/height:100%). -->
-        <img data-src="{{ current.back }}" alt="{{ current.name }}" style="display:block;width:auto;height:auto;max-width:78%;max-height:82%;object-fit:contain;">
+      <div data-reveal="" data-parallax="0.03" class="artifact-media" style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(50px,7.5vw,104px);overflow:hidden;"><!-- MEDIA FRAME: hero artifact image. Portrait container ready for full-bleed editorial model photography (object-fit:cover, width/height:100%). -->
+        <img data-src="{{ current.back }}" alt="{{ current.name }}" style="display:block;width:auto;height:auto;max-width:74%;max-height:78%;object-fit:contain;">
       </div>
     </section>
 
@@ -486,8 +491,8 @@
           <p style="font-family:'Cinzel',serif;font-weight:400;font-size:clamp(18px,2.24vw,24px);line-height:1.75;color:rgba(230,224,210,0.88);margin:0 0 36px;text-wrap:pretty;">{{ current.lead }}</p>
           <p style="font-family:'Inter',sans-serif;font-weight:300;font-size:15px;line-height:2.1;color:rgba(216,210,196,0.55);margin:0;text-wrap:pretty;">{{ current.story }}</p>
         </div>
-        <div data-reveal="" data-media="" style="background:#100f0d;border:1px solid rgba(216,210,196,0.06);overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(30px,4.5vw,64px);"><!-- MEDIA FRAME: editorial model photography ready (object-fit:cover, width/height:100%). -->
-          <img data-src="{{ current.front }}" alt="{{ current.name }} front" style="display:block;width:auto;height:auto;max-width:80%;max-height:82%;object-fit:contain;">
+        <div data-reveal="" data-media="" class="artifact-media" style="overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(36px,5vw,72px);"><!-- MEDIA FRAME: editorial model photography ready (object-fit:cover, width/height:100%). -->
+          <img data-src="{{ current.front }}" alt="{{ current.name }} front" style="display:block;width:auto;height:auto;max-width:74%;max-height:78%;object-fit:contain;">
         </div>
       </div>
     </section>
@@ -569,8 +574,8 @@
             <h3 style="font-family:'Cinzel',serif;font-weight:500;font-size:clamp(26px,3.6vw,46px);letter-spacing:0.05em;margin:0 0 18px;color:#e6e0d2;">{{ p.name }}</h3>
             <div data-cta="" style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.28em;color:rgba(216,210,196,0.5);">OPEN ARTIFACT →</div>
           </div>
-          <div data-media="" style="width:clamp(140px,16vw,210px);background:#100f0d;border:1px solid rgba(216,210,196,0.06);overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(14px,1.6vw,26px);"><!-- MEDIA FRAME: editorial model photography ready (object-fit:cover, width/height:100%) -->
-            <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:80%;max-height:82%;object-fit:contain;">
+          <div data-media="" class="artifact-media" style="width:clamp(140px,16vw,210px);overflow:hidden;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:clamp(18px,2vw,34px);"><!-- MEDIA FRAME: editorial model photography ready (object-fit:cover, width/height:100%) -->
+            <img data-src="{{ p.back }}" alt="{{ p.name }}" style="display:block;width:auto;height:auto;max-width:74%;max-height:78%;object-fit:contain;">
           </div>
         </div>
       </sc-for>
