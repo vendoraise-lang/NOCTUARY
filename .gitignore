@@ -1,0 +1,12 @@
+# Extracted/regenerable artifacts (rebuilt from index.html by the scripts)
+_resources/
+
+# Superseded scratch scripts
+_decode.js
+_extract.js
+_make_placeholders.js
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+_page_decoded.html
